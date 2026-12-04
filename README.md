@@ -20,3 +20,7 @@ NOIRÉ est une présentation conceptuelle fictive, pas un constructeur ni un cat
 
 ## Crédit
 Three.js — https://threejs.org/ (licence MIT).
+
+## Animation du véhicule
+
+La scène 3D présente désormais une rotation continue à 360° sur un plateau de studio, avec une rotation des roues et un léger mouvement de suspension. Le défilement ajoute une rotation complémentaire pour explorer le concept sous plusieurs angles. L'animation respecte le réglage système de réduction des mouvements.
