@@ -32,12 +32,12 @@
     </section>
     <section class="showcase" id="design">
       <div class="scene-sticky">
-        <canvas id="carCanvas" aria-label="Modèle automobile 3D interactif"></canvas>
+        <iframe id="carViewer" title="Mercedes-AMG GT — modèle 3D interactif à 360 degrés" src="https://sketchfab.com/models/ddec585e1af84822a5361e425a8807d9/embed?autostart=1&amp;autospin=0.2&amp;camera=0&amp;preload=0&amp;ui_theme=dark&amp;ui_hint=2&amp;ui_infos=0&amp;ui_controls=1&amp;ui_stop=0&amp;ui_inspector=0&amp;ui_annotations=0&amp;ui_vr=0" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe>
         <div class="scene-vignette"></div>
         <div class="scene-label"><span class="live-dot"></span><span id="sceneLabel">SCULPTURE EXTÉRIEURE</span></div>
         <div class="scene-index"><strong id="sceneNumber">01</strong><span>— 04</span></div>
         <div class="scene-hint">FAITES DÉFILER POUR EXPLORER <span>↓</span></div>
-        <div class="scene-fallback" id="sceneFallback">Votre navigateur ne prend pas en charge l’affichage 3D. Le contenu reste accessible ci-dessous.</div>
+        
       </div>
       <div class="scroll-track">
         <article class="story story-one"><span class="chapter">01 — LA SILHOUETTE</span><h2>Taillée pour<br><em>attirer le regard.</em></h2><p>Des proportions athlétiques, une ligne de toit fluide et une posture basse. Chaque courbe exprime la puissance sans jamais perdre l’élégance.</p></article>
@@ -56,9 +56,26 @@
     </section>
     <section class="manifesto" id="experience"><div class="manifesto-bg"></div><p class="eyebrow"><span></span> AU-DELÀ DU DESIGN</p><h2>La route n’est pas<br>une destination.<br><em>C’est une sensation.</em></h2><p class="manifesto-copy">NOIRÉ est un concept de présentation automobile : une démonstration digitale de design, de mouvement et de technologie.</p></section>
     <section class="specs"><div><span>CONCEPT</span><strong>GT / 01</strong></div><div><span>ARCHITECTURE</span><strong>GRAND TOURISME</strong></div><div><span>LANGAGE</span><strong>SCULPTURAL</strong></div><div><span>EXPÉRIENCE</span><strong>IMMERSIVE 3D</strong></div></section>
-    <footer id="contact"><a class="brand" href="#top">NOIRÉ<span>.</span></a><p>UNE VISION. UN MOUVEMENT. UNE SIGNATURE.</p><a class="back-top" href="#top">RETOUR EN HAUT ↑</a><small>© 2026 NOIRÉ CONCEPT — EXPÉRIENCE DIGITALE</small></footer>
+    <footer id="contact"><a class="brand" href="#top">NOIRÉ<span>.</span></a><p>UNE VISION. UN MOUVEMENT. UNE SIGNATURE.</p><a class="back-top" href="#top">RETOUR EN HAUT ↑</a><small>© 2026 NOIRÉ CONCEPT — EXPÉRIENCE DIGITALE · Modèle 3D : « Mercedes-AMG GT (C190) » par Merc_TV, Sketchfab, licence CC BY 4.0. Présentation indépendante, sans affiliation avec Mercedes-Benz.</small></footer>
   </main>
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-  <script type="module" src="app.js"></script>
+  <script>
+    const menuButton=document.querySelector("#menuToggle");
+    const nav=document.querySelector(".topbar nav");
+    menuButton.addEventListener("click",()=>nav.classList.toggle("open"));
+    nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+    const labels=["SCULPTURE EXTÉRIEURE","SIGNATURE AVANT","PROFIL GRAND TOURISME","VISION NOIRÉ"];
+    function updateStory(){
+      const section=document.querySelector(".showcase");
+      const distance=Math.max(section.offsetHeight-innerHeight,1);
+      const progress=Math.max(0,Math.min(1,-section.getBoundingClientRect().top/distance));
+      const step=Math.min(3,Math.floor(progress*4));
+      document.querySelector("#sceneNumber").textContent=String(step+1).padStart(2,"0");
+      document.querySelector("#sceneLabel").textContent=labels[step];
+    }
+    window.addEventListener("scroll",updateStory,{passive:true});
+    window.addEventListener("resize",updateStory);
+    window.addEventListener("load",()=>setTimeout(()=>document.querySelector("#loader").classList.add("done"),650));
+    updateStory();
+  </script>
 </body>
 </html>
