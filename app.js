@@ -1,0 +1,111 @@
+import * as THREE from "three";
+
+const canvas = document.querySelector("#carCanvas");
+const loader = document.querySelector("#loader");
+const sceneFallback = document.querySelector("#sceneFallback");
+const label = document.querySelector("#sceneLabel");
+const number = document.querySelector("#sceneNumber");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let renderer, scene, camera, car, raf = 0, targetProgress = 0, currentProgress = 0;
+
+function roundedBox(w,h,d,r,material,segments=5){
+  const shape=new THREE.Shape();
+  const x=-w/2,y=-h/2;
+  shape.moveTo(x+r,y);shape.lineTo(x+w-r,y);shape.quadraticCurveTo(x+w,y,x+w,y+r);
+  shape.lineTo(x+w,y+h-r);shape.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  shape.lineTo(x+r,y+h);shape.quadraticCurveTo(x,y+h,x,y+h-r);
+  shape.lineTo(x,y+r);shape.quadraticCurveTo(x,y,x+r,y);
+  const geo=new THREE.ExtrudeGeometry(shape,{depth:d,bevelEnabled:true,bevelSegments:segments,steps:1,bevelSize:r*.45,bevelThickness:r*.45,curveSegments:10});
+  geo.center();return new THREE.Mesh(geo,material);
+}
+function makeCar(){
+  const group=new THREE.Group();
+  const paint=new THREE.MeshPhysicalMaterial({color:0x777b7d,metalness:.82,roughness:.22,clearcoat:1,clearcoatRoughness:.12});
+  const dark=new THREE.MeshPhysicalMaterial({color:0x080b0e,metalness:.45,roughness:.16,clearcoat:1});
+  const glass=new THREE.MeshPhysicalMaterial({color:0x101a20,metalness:.35,roughness:.08,transparent:true,opacity:.88,clearcoat:1});
+  const trim=new THREE.MeshStandardMaterial({color:0x17191a,metalness:.8,roughness:.3});
+  const gold=new THREE.MeshBasicMaterial({color:0xc7a66a});
+  const body=roundedBox(2.25,.48,4.55,.2,paint);body.position.y=.77;group.add(body);
+  const hood=roundedBox(2.12,.25,1.3,.14,paint);hood.position.set(0,1.02,-1.35);group.add(hood);
+  const rear=roundedBox(2.12,.3,1.05,.13,paint);rear.position.set(0,1.02,1.55);group.add(rear);
+  const cabin=roundedBox(1.72,.82,2.05,.28,glass);cabin.position.set(0,1.48,.12);cabin.rotation.x=-.04;group.add(cabin);
+  const roof=roundedBox(1.48,.13,1.15,.12,paint);roof.position.set(0,1.91,.1);group.add(roof);
+  // Front and rear glass highlights
+  const windshield=new THREE.Mesh(new THREE.BoxGeometry(1.58,.55,.035),glass);windshield.position.set(0,1.58,-.78);windshield.rotation.x=-.38;group.add(windshield);
+  const rearGlass=new THREE.Mesh(new THREE.BoxGeometry(1.5,.48,.035),glass);rearGlass.position.set(0,1.55,1.08);rearGlass.rotation.x=.42;group.add(rearGlass);
+  // Front grille and signature lamps
+  const grille=new THREE.Mesh(new THREE.BoxGeometry(1.15,.18,.045),dark);grille.position.set(0,.72,-2.29);group.add(grille);
+  for(const x of [-.78,.78]){
+    const lamp=new THREE.Mesh(new THREE.BoxGeometry(.48,.07,.055),gold);lamp.position.set(x,.91,-2.28);group.add(lamp);
+    const tail=new THREE.Mesh(new THREE.BoxGeometry(.55,.055,.04),new THREE.MeshBasicMaterial({color:0xb72e25}));tail.position.set(x,.9,2.29);group.add(tail);
+    const mirror=new THREE.Mesh(new THREE.SphereGeometry(.13,16,10),paint);mirror.scale.set(1,.55,1.25);mirror.position.set(x*1.18,1.42,-.48);group.add(mirror);
+  }
+  // Four detailed wheels, with metallic hubs
+  for(const x of [-1.12,1.12])for(const z of [-1.48,1.48]){
+    const tire=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.23,40),dark);tire.rotation.z=Math.PI/2;tire.position.set(x,.48,z);group.add(tire);
+    const rim=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.245,32),trim);rim.rotation.z=Math.PI/2;rim.position.set(x*1.005,.48,z);group.add(rim);
+    const hub=new THREE.Mesh(new THREE.CylinderGeometry(.095,.095,.255,24),gold);hub.rotation.z=Math.PI/2;hub.position.set(x*1.01,.48,z);group.add(hub);
+    for(let i=0;i<5;i++){const spoke=new THREE.Mesh(new THREE.BoxGeometry(.025,.34,.045),paint);spoke.position.set(x*1.015,.48,z);spoke.rotation.x=i*Math.PI/5;group.add(spoke);}
+  }
+  const under=new THREE.Mesh(new THREE.BoxGeometry(1.85,.12,3.6),dark);under.position.set(0,.48,0);group.add(under);
+  group.rotation.y=-.42;group.scale.setScalar(1.18);
+  return group;
+}
+function init(){
+  try{
+    renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
+    renderer.setSize(innerWidth,innerHeight,false);
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.2;
+    scene=new THREE.Scene();
+    camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);
+    camera.position.set(6,3.2,7.8);camera.lookAt(0,.9,0);
+    scene.add(new THREE.HemisphereLight(0xc8d4e0,0x18100a,2.1));
+    const key=new THREE.DirectionalLight(0xffe2b4,3.4);key.position.set(-4,7,5);scene.add(key);
+    const rim=new THREE.DirectionalLight(0x9bb9d3,3.2);rim.position.set(5,4,-5);scene.add(rim);
+    const strip=new THREE.DirectionalLight(0xc7a66a,1.6);strip.position.set(-2,2,-4);scene.add(strip);
+    const floor=new THREE.Mesh(new THREE.CircleGeometry(9,80),new THREE.MeshStandardMaterial({color:0x171a1c,roughness:.48,metalness:.25}));
+    floor.rotation.x=-Math.PI/2;floor.position.y=-.05;scene.add(floor);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(3.8,.012,8,120),new THREE.MeshBasicMaterial({color:0x6f5c3d,transparent:true,opacity:.55}));ring.rotation.x=Math.PI/2;ring.position.y=-.035;scene.add(ring);
+    car=makeCar();scene.add(car);
+    resize();animate();
+  }catch(e){sceneFallback.style.display="block";console.error("WebGL indisponible",e);}
+}
+function resize(){if(!renderer||!camera)return;renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+function animate(){
+  raf=requestAnimationFrame(animate);
+  if(!reduceMotion){
+    currentProgress+=(targetProgress-currentProgress)*.055;
+    if(car){
+      const p=currentProgress;
+      car.rotation.y=-.42+p*Math.PI*2.15;
+      car.position.y=Math.sin(p*Math.PI*4)*.045;
+      const angle=-.42+p*Math.PI*2.15;
+      camera.position.x=6*Math.cos(angle*.36);
+      camera.position.z=7.8+1.2*Math.sin(p*Math.PI*2);
+      camera.position.y=3.15+Math.sin(p*Math.PI*2)*.35;
+      camera.lookAt(0,.9,0);
+    }
+  }
+  if(renderer&&scene&&camera)renderer.render(scene,camera);
+}
+function updateScroll(){
+  const section=document.querySelector(".showcase");
+  const rect=section.getBoundingClientRect();
+  const distance=section.offsetHeight-innerHeight;
+  targetProgress=THREE.MathUtils.clamp(-rect.top/Math.max(distance,1),0,1);
+  const step=Math.min(3,Math.floor(targetProgress*4));
+  number.textContent=String(step+1).padStart(2,"0");
+  label.textContent=["SCULPTURE EXTÉRIEURE","SIGNATURE AVANT","PROFIL GRAND TOURISME","VISION NOIRÉ"][step];
+}
+window.addEventListener("scroll",updateScroll,{passive:true});
+window.addEventListener("resize",resize);
+document.querySelector("#menuToggle").addEventListener("click",()=>document.querySelector(".topbar nav").classList.toggle("open"));
+document.querySelectorAll(".topbar nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".topbar nav").classList.remove("open")));
+window.addEventListener("load",()=>{setTimeout(()=>loader.classList.add("done"),650);});
+if(reduceMotion){targetProgress=0;}
+if(!("WebGLRenderingContext" in window)){sceneFallback.style.display="block";loader.classList.add("done");}
+else init();
+updateScroll();
