@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090a0b">
+  <meta name="description" content="Une expérience automobile immersive en 3D. Découvrez le design, les détails et l'univers d'un concept grand tourisme.">
+  <title>NOIRÉ — Automotive Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="loader" id="loader"><div class="loader-mark">N<span>.</span></div><div class="loader-line"><i></i></div><p>PRÉPARATION DE L’EXPÉRIENCE</p></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Noiré accueil">NOIRÉ<span>.</span></a>
+    <nav><a href="#design">DESIGN</a><a href="#details">DÉTAILS</a><a href="#experience">EXPÉRIENCE</a></nav>
+    <a class="top-cta" href="#contact">DÉCOUVRIR <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> L’ART DU MOUVEMENT · ÉDITION CONCEPT</p>
+        <h1>La beauté<br>en <em>mouvement.</em></h1>
+        <p class="hero-desc">Une silhouette sculptée par l’air. Une présence qui ne demande aucune permission. Entrez dans une nouvelle vision du grand tourisme.</p>
+        <a class="line-link" href="#design">EXPLORER LE MODÈLE <span>↓</span></a>
+      </div>
+      <div class="hero-meta"><span>01 / 04</span><span>CONCEPT GRAND TOURISME</span><span>SCROLL TO EXPLORE ↓</span></div>
+      <div class="hero-glow"></div>
+    </section>
+    <section class="showcase" id="design">
+      <div class="scene-sticky">
+        <canvas id="carCanvas" aria-label="Modèle automobile 3D interactif"></canvas>
+        <div class="scene-vignette"></div>
+        <div class="scene-label"><span class="live-dot"></span><span id="sceneLabel">SCULPTURE EXTÉRIEURE</span></div>
+        <div class="scene-index"><strong id="sceneNumber">01</strong><span>— 04</span></div>
+        <div class="scene-hint">FAITES DÉFILER POUR EXPLORER <span>↓</span></div>
+        <div class="scene-fallback" id="sceneFallback">Votre navigateur ne prend pas en charge l’affichage 3D. Le contenu reste accessible ci-dessous.</div>
+      </div>
+      <div class="scroll-track">
+        <article class="story story-one"><span class="chapter">01 — LA SILHOUETTE</span><h2>Taillée pour<br><em>attirer le regard.</em></h2><p>Des proportions athlétiques, une ligne de toit fluide et une posture basse. Chaque courbe exprime la puissance sans jamais perdre l’élégance.</p></article>
+        <article class="story story-two"><span class="chapter">02 — LA PRÉSENCE</span><h2>Une signature<br><em>inoubliable.</em></h2><p>Une face avant affirmée, des volumes tendus et une lumière qui souligne les surfaces. Le design devient une émotion à part entière.</p></article>
+        <article class="story story-three"><span class="chapter">03 — LE PROFIL</span><h2>L’équilibre<br><em>en mouvement.</em></h2><p>Une silhouette pensée comme une seule ligne continue. Les détails s’effacent pour laisser parler les proportions.</p></article>
+        <article class="story story-four"><span class="chapter">04 — LA VISION</span><h2>Le futur prend<br><em>sa place.</em></h2><p>Un concept automobile imaginé pour celles et ceux qui voient la route comme un terrain d’expression.</p></article>
+      </div>
+    </section>
+    <section class="details" id="details">
+      <div class="section-head"><p class="eyebrow"><span></span> L’ATTENTION AU DÉTAIL</p><h2>Le caractère<br>dans chaque <em>trait.</em></h2></div>
+      <div class="detail-grid">
+        <div class="detail-card detail-large"><div class="detail-art art-light"></div><div class="detail-caption"><span>01 / ÉCLAIRAGE</span><h3>Une signature lumineuse.</h3><p>Une présence précise, dessinée pour être reconnue.</p></div></div>
+        <div class="detail-card"><div class="detail-art art-wheel"></div><div class="detail-caption"><span>02 / ALLURE</span><h3>La maîtrise des volumes.</h3><p>Des lignes tendues et des proportions équilibrées.</p></div></div>
+        <div class="detail-card"><div class="detail-art art-cockpit"></div><div class="detail-caption"><span>03 / HABITACLE</span><h3>Le conducteur au centre.</h3><p>Une approche minimaliste tournée vers l’essentiel.</p></div></div>
+      </div>
+    </section>
+    <section class="manifesto" id="experience"><div class="manifesto-bg"></div><p class="eyebrow"><span></span> AU-DELÀ DU DESIGN</p><h2>La route n’est pas<br>une destination.<br><em>C’est une sensation.</em></h2><p class="manifesto-copy">NOIRÉ est un concept de présentation automobile : une démonstration digitale de design, de mouvement et de technologie.</p></section>
+    <section class="specs"><div><span>CONCEPT</span><strong>GT / 01</strong></div><div><span>ARCHITECTURE</span><strong>GRAND TOURISME</strong></div><div><span>LANGAGE</span><strong>SCULPTURAL</strong></div><div><span>EXPÉRIENCE</span><strong>IMMERSIVE 3D</strong></div></section>
+    <footer id="contact"><a class="brand" href="#top">NOIRÉ<span>.</span></a><p>UNE VISION. UN MOUVEMENT. UNE SIGNATURE.</p><a class="back-top" href="#top">RETOUR EN HAUT ↑</a><small>© 2026 NOIRÉ CONCEPT — EXPÉRIENCE DIGITALE</small></footer>
+  </main>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
