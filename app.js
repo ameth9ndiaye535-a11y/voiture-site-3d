@@ -55,8 +55,6 @@ function makeCar(){
     const sill=new THREE.Mesh(new THREE.BoxGeometry(.08,.09,2.7),trim);sill.position.set(x*.98,.59,0);group.add(sill);
   }
 
-  const windshield=new THREE.Mesh(new THREE.BoxGeometry(1.58,.55,.035),glass);windshield.position.set(0,1.58,-.78);windshield.rotation.x=-.38;group.add(windshield);
-  const rearGlass=new THREE.Mesh(new THREE.BoxGeometry(1.5,.48,.035),glass);rearGlass.position.set(0,1.55,1.08);rearGlass.rotation.x=.42;group.add(rearGlass);
   // Front grille and signature lamps
   const grille=new THREE.Mesh(new THREE.BoxGeometry(1.15,.18,.045),dark);grille.position.set(0,.72,-2.29);group.add(grille);
   for(const x of [-.78,.78]){
