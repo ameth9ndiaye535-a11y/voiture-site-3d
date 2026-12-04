@@ -4,7 +4,8 @@ Expérience automobile immersive et responsive, en français, avec une voiture d
 
 ## Expérience
 - Mercedes-AMG GT (C190) affichée dans une visionneuse Sketchfab intégrée.
-- Rotation automatique à 360° et manipulation interactive : glisser pour tourner, zoomer pour observer les détails.
+- Rotation automatique du modèle et manipulation à la demande : activer « Interagir avec le modèle », glisser pour tourner et zoomer pour observer les détails.
+- Défilement vertical prioritaire sur mobile ; l'interaction avec le lecteur 3D est activée par un bouton dédié.
 - Présentation cinématique en chapitres pilotés par le défilement.
 - Identité visuelle sombre, accents or et mise en page adaptée au mobile.
 - Aucun backend, compte utilisateur ou service payant requis pour le site.
