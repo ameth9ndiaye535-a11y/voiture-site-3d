@@ -1,26 +1,25 @@
 # NOIRÉ — Automotive Experience
 
-Expérience automobile conceptuelle immersive, responsive et pilotée par le scroll, réalisée avec HTML, CSS et Three.js.
+Expérience automobile immersive et responsive, en français, avec une voiture de marque intégrée en visionneuse 3D.
 
-## Fonctionnalités
-- Véhicule conceptuel 3D interactif construit en géométrie Three.js.
-- Rotation et mouvement de caméra synchronisés avec quatre chapitres de défilement.
-- Mise en page responsive mobile / ordinateur.
-- Gestion du mode mouvement réduit et message de repli WebGL.
-- Aucun backend, compte, clé API ou service payant requis.
+## Expérience
+- Mercedes-AMG GT (C190) affichée dans une visionneuse Sketchfab intégrée.
+- Rotation automatique à 360° et manipulation interactive : glisser pour tourner, zoomer pour observer les détails.
+- Présentation cinématique en chapitres pilotés par le défilement.
+- Identité visuelle sombre, accents or et mise en page adaptée au mobile.
+- Aucun backend, compte utilisateur ou service payant requis pour le site.
+
+## Modèle et attribution
+Le modèle 3D « Mercedes-AMG GT (C190) 2014–2023 » est créé par **Merc_TV** et hébergé sur Sketchfab.
+- Modèle : https://sketchfab.com/3d-models/mercedes-amg-gt-c190-2014-2023-ddec585e1af84822a5361e425a8807d9
+- Licence : Creative Commons Attribution 4.0 (CC BY 4.0).
+- Cette intégration conserve le lecteur et les crédits Sketchfab. L'utilisation du nom du véhicule sert à identifier le modèle représenté ; NOIRÉ n'est ni affilié à Mercedes-Benz ni approuvé par la marque.
 
 ## Lancer localement
-Ouvrir `index.html` via un serveur statique local. Three.js est chargé depuis jsDelivr : une connexion Internet est nécessaire pour le rendu 3D.
+Ouvrir `index.html` via un serveur statique local. Une connexion Internet est nécessaire pour charger la visionneuse 3D hébergée par Sketchfab.
 
 ## Publication
-Le workflow GitHub Actions publiera le site sur GitHub Pages. Si nécessaire, ouvrir Settings > Pages et sélectionner **GitHub Actions** comme source de publication.
+Le workflow GitHub Actions publie le site sur GitHub Pages. La source de publication doit être réglée sur **GitHub Actions** dans Settings > Pages.
 
-## Transparence
-NOIRÉ est une présentation conceptuelle fictive, pas un constructeur ni un catalogue de véhicules réels. Le véhicule est assemblé en 3D de façon procédurale avec Three.js ; ce n'est pas un scan d'une voiture de série.
-
-## Crédit
-Three.js — https://threejs.org/ (licence MIT).
-
-## Animation du véhicule
-
-La scène 3D présente désormais une rotation continue à 360° sur un plateau de studio, avec une rotation des roues et un léger mouvement de suspension. Le défilement ajoute une rotation complémentaire pour explorer le concept sous plusieurs angles. L'animation respecte le réglage système de réduction des mouvements.
+## Licence du projet
+Les textes et le code du site NOIRÉ sont distincts du modèle 3D intégré, qui reste soumis à sa licence CC BY 4.0 et à ses conditions d'attribution.
