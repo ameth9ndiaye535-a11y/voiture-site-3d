@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#090a0b">
-  <meta name="description" content="Une expérience automobile immersive en 3D. Découvrez le design, les détails et l'univers d'un concept grand tourisme.">
+  <meta name="description" content="NOIRÉ — une expérience automobile immersive, un modèle 3D interactif et un récit cinématique autour du design grand tourisme.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NOIRÉ — Automotive Experience">
+  <meta property="og:description" content="Entrez dans une expérience automobile immersive en 3D.">
+  <meta name="color-scheme" content="dark">
   <title>NOIRÉ — Automotive Experience</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +38,7 @@
       <div class="scene-sticky">
         <iframe id="carViewer" title="Mercedes-AMG GT — modèle 3D interactif à 360 degrés" src="https://sketchfab.com/models/ddec585e1af84822a5361e425a8807d9/embed?autostart=1&amp;autospin=0.2&amp;camera=0&amp;preload=0&amp;ui_theme=dark&amp;ui_hint=2&amp;ui_infos=0&amp;ui_controls=1&amp;ui_stop=0&amp;ui_inspector=0&amp;ui_annotations=0&amp;ui_vr=0" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe>
         <div class="scene-vignette"></div>
+        <button class="viewer-toggle" id="viewerToggle" type="button" aria-pressed="false">INTERAGIR AVEC LE MODÈLE <span>↗</span></button>
         <div class="scene-label"><span class="live-dot"></span><span id="sceneLabel">SCULPTURE EXTÉRIEURE</span></div>
         <div class="scene-index"><strong id="sceneNumber">01</strong><span>— 04</span></div>
         <div class="scene-hint">FAITES DÉFILER POUR EXPLORER <span>↓</span></div>
@@ -60,6 +65,14 @@
   </main>
   <script>
     const menuButton=document.querySelector("#menuToggle");
+    const viewerToggle=document.querySelector("#viewerToggle");
+    const scene=document.querySelector(".scene-sticky");
+    viewerToggle.addEventListener("click",()=>{
+      const active=scene.classList.toggle("viewer-active");
+      viewerToggle.setAttribute("aria-pressed",String(active));
+      viewerToggle.innerHTML=active?"TERMINER L’INTERACTION <span>×</span>":"INTERAGIR AVEC LE MODÈLE <span>↗</span>";
+      document.querySelector(".scene-hint").textContent=active?"GLISSEZ POUR TOURNER · PINCEZ POUR ZOOMER":"FAITES DÉFILER POUR EXPLORER ↓";
+    });
     const nav=document.querySelector(".topbar nav");
     menuButton.addEventListener("click",()=>nav.classList.toggle("open"));
     nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
@@ -74,7 +87,9 @@
     }
     window.addEventListener("scroll",updateStory,{passive:true});
     window.addEventListener("resize",updateStory);
-    window.addEventListener("load",()=>setTimeout(()=>document.querySelector("#loader").classList.add("done"),650));
+    const dismissLoader=()=>document.querySelector("#loader").classList.add("done");
+    window.addEventListener("load",()=>setTimeout(dismissLoader,500));
+    setTimeout(dismissLoader,7000);
     updateStory();
   </script>
 </body>
