@@ -30,7 +30,31 @@ function makeCar(){
   const rear=roundedBox(2.12,.3,1.05,.13,paint);rear.position.set(0,1.02,1.55);group.add(rear);
   const cabin=roundedBox(1.72,.82,2.05,.28,glass);cabin.position.set(0,1.48,.12);cabin.rotation.x=-.04;group.add(cabin);
   const roof=roundedBox(1.48,.13,1.15,.12,paint);roof.position.set(0,1.91,.1);group.add(roof);
-  // Front and rear glass highlights
+  // Glazing and a visible, carefully detailed cockpit
+  const windshield=new THREE.Mesh(new THREE.BoxGeometry(1.58,.55,.035),glass);windshield.position.set(0,1.58,-.78);windshield.rotation.x=-.38;group.add(windshield);
+  const rearGlass=new THREE.Mesh(new THREE.BoxGeometry(1.5,.48,.035),glass);rearGlass.position.set(0,1.55,1.08);rearGlass.rotation.x=.42;group.add(rearGlass);
+  const leather=new THREE.MeshStandardMaterial({color:0x171819,roughness:.82});
+  const leatherEdge=new THREE.MeshStandardMaterial({color:0x6e5940,roughness:.62});
+  // Two sculpted seats and headrests are visible through the side glass
+  for(const x of [-.43,.43]){
+    const seatBase=roundedBox(.48,.16,.54,.08,leather);seatBase.position.set(x,1.05,.35);group.add(seatBase);
+    const seatBack=roundedBox(.46,.62,.16,.11,leather);seatBack.position.set(x,1.38,.58);seatBack.rotation.x=-.08;group.add(seatBack);
+    const head=roundedBox(.27,.25,.14,.07,leather);head.position.set(x,1.78,.61);group.add(head);
+    const seam=new THREE.Mesh(new THREE.BoxGeometry(.012,.48,.012),leatherEdge);seam.position.set(x,1.4,.49);group.add(seam);
+  }
+  // Dashboard, centre tunnel and steering wheel
+  const dash=roundedBox(1.52,.19,.28,.06,leather);dash.position.set(0,1.31,-.67);group.add(dash);
+  const display=new THREE.Mesh(new THREE.BoxGeometry(.48,.12,.018),new THREE.MeshBasicMaterial({color:0x91a9ad}));display.position.set(0,1.39,-.7);group.add(display);
+  const console=roundedBox(.34,.18,.92,.08,leather);console.position.set(0,1.13,-.02);group.add(console);
+  const steering=new THREE.Mesh(new THREE.TorusGeometry(.16,.025,10,28),leatherEdge);steering.position.set(-.48,1.43,-.49);steering.rotation.y=Math.PI/2;group.add(steering);
+  const wheelHub=new THREE.Mesh(new THREE.SphereGeometry(.055,14,10),trim);wheelHub.position.set(-.48,1.43,-.49);group.add(wheelHub);
+  // Side mirrors, handles and lower body accent
+  for(const x of [-1.12,1.12]){
+    const mirror=new THREE.Mesh(new THREE.SphereGeometry(.13,16,10),paint);mirror.scale.set(1,.55,1.25);mirror.position.set(x*1.02,1.42,-.48);group.add(mirror);
+    const handle=new THREE.Mesh(new THREE.BoxGeometry(.22,.035,.035),trim);handle.position.set(x*1.005,1.02,.32);group.add(handle);
+    const sill=new THREE.Mesh(new THREE.BoxGeometry(.08,.09,2.7),trim);sill.position.set(x*.98,.59,0);group.add(sill);
+  }
+
   const windshield=new THREE.Mesh(new THREE.BoxGeometry(1.58,.55,.035),glass);windshield.position.set(0,1.58,-.78);windshield.rotation.x=-.38;group.add(windshield);
   const rearGlass=new THREE.Mesh(new THREE.BoxGeometry(1.5,.48,.035),glass);rearGlass.position.set(0,1.55,1.08);rearGlass.rotation.x=.42;group.add(rearGlass);
   // Front grille and signature lamps
