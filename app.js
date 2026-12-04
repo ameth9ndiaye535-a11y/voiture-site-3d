@@ -6,7 +6,7 @@ const sceneFallback = document.querySelector("#sceneFallback");
 const label = document.querySelector("#sceneLabel");
 const number = document.querySelector("#sceneNumber");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let renderer, scene, camera, car, raf = 0, targetProgress = 0, currentProgress = 0;
+let renderer, scene, camera, car, raf = 0, targetProgress = 0, currentProgress = 0, wheelMeshes = [], motionClock = 0;\nconst clock = new THREE.Clock();
 
 function roundedBox(w,h,d,r,material,segments=5){
   const shape=new THREE.Shape();
@@ -64,7 +64,7 @@ function makeCar(){
   }
   // Four detailed wheels, with metallic hubs
   for(const x of [-1.12,1.12])for(const z of [-1.48,1.48]){
-    const tire=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.23,40),dark);tire.rotation.z=Math.PI/2;tire.position.set(x,.48,z);group.add(tire);
+    const tire=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.23,40),dark);tire.rotation.z=Math.PI/2;tire.position.set(x,.48,z);group.add(tire);wheelMeshes.push(tire);
     const rim=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.245,32),trim);rim.rotation.z=Math.PI/2;rim.position.set(x*1.005,.48,z);group.add(rim);
     const hub=new THREE.Mesh(new THREE.CylinderGeometry(.095,.095,.255,24),gold);hub.rotation.z=Math.PI/2;hub.position.set(x*1.01,.48,z);group.add(hub);
     for(let i=0;i<5;i++){const spoke=new THREE.Mesh(new THREE.BoxGeometry(.025,.34,.045),paint);spoke.position.set(x*1.015,.48,z);spoke.rotation.x=i*Math.PI/5;group.add(spoke);}
